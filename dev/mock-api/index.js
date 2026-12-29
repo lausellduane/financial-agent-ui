@@ -1,5 +1,5 @@
-// Local stand-in. Name is financial-agent-server-mock so a deploy cannot
-// replace the real financial-agent-server Worker. The UI dev env binds it.
+// A stand-in for the server while working on the app. It holds invented data
+// only. Run it with `npm run preview:api` or `npm run preview`.
 function replacementCount(raw) {
   const rows = raw
     .split(/\r?\n/)
