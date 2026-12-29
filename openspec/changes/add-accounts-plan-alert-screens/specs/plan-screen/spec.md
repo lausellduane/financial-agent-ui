@@ -62,6 +62,18 @@ Each card account without a payment in the plan SHALL be listed as needing one, 
 - **WHEN** the owner enters $250 on the 20th for a card and saves
 - **THEN** that card's payment is in the plan and the prompt is gone
 
+#### Scenario: A card that is not synced
+- **WHEN** the server lists a card that is not synced, found from its payments leaving the cash account
+- **THEN** it is shown with how its payment reads and a prompt to set its monthly payment, marked as not synced
+
+#### Scenario: Adding a card that is not synced by hand
+- **WHEN** the owner adds a card payment and chooses "a card that is not synced", giving the card's name and how its payment reads on the cash account
+- **THEN** the item is in the plan, marked as not synced, with a note that its charges cannot be seen
+
+#### Scenario: Pointing an item at a newly synced card
+- **WHEN** a card that was not synced now appears as a card account and the owner edits its item to use that account
+- **THEN** the item is no longer marked as not synced
+
 ### Requirement: Adding and editing items
 The owner SHALL be able to add an item, change any of its fields, and remove it. Amounts SHALL be entered in dollars and cents, and the form SHALL refuse an amount or date it cannot read before sending anything.
 

@@ -69,16 +69,16 @@ These are the fields this app reads. Where pull request 31 does not yet name one
 - `PUT /api/accounts/:id`: role and owed-direction flag.
 - `GET /api/sync`: configured or not, last success time, last attempt outcome, a list of problems each with bank name and message, whether a sync is running, and when the next manual sync is allowed.
 - `POST /api/sync`: outcome, or a refusal with a message.
-- `GET /api/plan`: items with kind, name, amount in cents, schedule, this month's dates, status, paid amount, the paying transaction's date, description and amount, plus the month's totals still due and paid *(ask: the totals)*, and the card accounts with no payment item.
+- `GET /api/plan`: items with kind, name, amount in cents, schedule, this month's dates, status, paid amount, the paying transaction's date, description and amount, plus the month's totals still due and paid *(ask: the totals)*, the card accounts with no payment item, and the cards that are not synced, each with how its payment reads. A card-payment item says whether its card is synced.
 - `GET /api/plan/suggestions`: suggestions each with its evidence rows, or a reason there are none.
 - `POST`, `PUT`, `DELETE` on plan items, confirm or dismiss on suggestions, and `PUT /api/plan/:id/status`.
-- `GET /api/alert/preview`: the alert text, its private-mode text, any leading warning marked as such *(ask: the marker)*, and the figures: cash accounts with balances, the cash total, the next payday, the due items, the spoken-for total and percentage, the free amount, and the card totals charged and paid.
+- `GET /api/alert/preview`: the alert text, its private-mode text, any leading warning marked as such *(ask: the marker)*, and the figures: cash accounts with balances, the cash total, the next payday, the due items, the spoken-for total and percentage, the free amount, the card totals charged and paid, and the names of any cards those totals leave out.
 - `GET` and `PUT /api/alert/settings`: time, time zone, private mode, whether delivery is configured *(ask)*, and when the last daily alert was sent *(ask)*.
 - `POST /api/alert/test`: delivered or not, with a message.
 - `POST /api/upload`: the count of rows in a synced period, when there are any.
 
 **11. The mock API is the contract until the server exists.**
-`dev/mock-api/index.js` gains every route above with invented data that covers the awkward cases: an account with no role, a card owed, a bank needing a sign-in, an overdue item, a part-paid card, a suggestion with evidence, and an alert with a warning. No real merchant, bank or amount is used.
+`dev/mock-api/index.js` gains every route above with invented data that covers the awkward cases: an account with no role, a card owed, a bank needing a sign-in, an overdue item, a part-paid card, a card that is not synced, a suggestion with evidence, and an alert with a warning. No real merchant, bank or amount is used.
 
 ## Risks / Trade-offs
 

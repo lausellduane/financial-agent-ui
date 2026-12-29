@@ -28,6 +28,10 @@ The screen SHALL list what the alert's numbers come from: each cash account and 
 - **WHEN** the alert reports cards up $300 this month
 - **THEN** the screen shows the total charged and the total paid that give that difference
 
+#### Scenario: Cards the totals leave out
+- **WHEN** the server says the card totals do not include a card that is not synced
+- **THEN** the screen names that card beside the totals
+
 #### Scenario: Fixing something from here
 - **WHEN** the owner taps a due item in the list
 - **THEN** the Plan screen opens
